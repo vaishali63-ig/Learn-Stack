@@ -1,20 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const MathOperations = ()=>{
     const [mode,setMode] = useState("init")
     const mathOperations = ["addition","subtraction","multiplication","division"]
     const [timmer,setTimmer] = useState(1)
+    const [problemCount,setProblemCount] = useState(0);
+    const [ansInput,setAnsInput] = useState("")
+    const [result,setResult] = useState({
+        problems:[],
+        score:0
+    })
     const levelData = {
         easy:{
             operation: 1,
             maxNumber: 10,
         },
         medium:{
-            operation:2,
+            operation:1,
             maxNumber:100,
         },
         hard:{
-            operation:3,
+            operation:1,
             maxNumber:1000
         }
     }
@@ -48,21 +54,32 @@ const MathOperations = ()=>{
          operations.push(currRandomOperation);
        }
 
+       if(operations[0]=="division"){
+         if(numbers[0]<numbers[1]){
+            const tmp = numbers[0];
+            numbers[0]=numbers[1];
+            numbers[1] = tmp
+         }
+         if(numbers[1]==0){
+            numbers[i]=1;
+         }
+       }
+
        const stack = []
 
        for(let i=0;i<numbers.length;i++){
           stack.push(numbers[i]);
-          console.log(stack)
           if (i<operations.length){
             stack.push(operations[i])
           }
        }
-
+ console.log(stack)
        setProblem({
         numbers:numbers,
         operations: operations,
         stack:stack
        })
+       setProblemCount((prev)=>prev+1)
 
     }
 
@@ -73,12 +90,71 @@ const MathOperations = ()=>{
         totalProblems:10
     })
 
+
+    const solve = (prob)=>{
+      while(prob.length>1){
+        if(prob.includes("multiplication")){
+            const idx = prob.indexOf("multiplication");
+            const ans = prob[idx-1]*prob[idx+1];
+            prob[idx+1] = ans;
+            prob.splice(idx-1,2)
+        }else if(prob.includes("division")){
+            const idx = prob.indexOf("division");
+            const ans =Math.trunc(prob[idx-1]/prob[idx+1]);
+            prob[idx+1] = ans;
+            prob.splice(idx-1,2);
+        }else if(prob.includes("addition")){
+            const idx = prob.indexOf("addition");
+            const ans =prob[idx-1]+prob[idx+1];
+            prob[idx+1] = ans;
+            prob.splice(idx-1,2);
+        }else{
+            const idx = prob.indexOf("subtraction");
+            const ans =prob[idx-1]-prob[idx+1];
+            prob[idx+1] = ans;
+            prob.splice(idx-1,2);
+        }
+      }
+
+      return prob[0]
+
+    }
+
+
+    const handleScore = ()=>{
+      const ans = solve(problem.stack.map((el)=>el));
+      if (ans==ansInput){
+        setResult((prev)=>{return{
+            ...prev,
+            score: prev.score+1,
+            problems:[...prev.problems,{...problem,ans:ans,input:ansInput}]
+        }})
+      }else{
+        setResult((prev)=>{return{
+            ...prev,
+            problems:[...prev.problems,{...problem,ans:ans,input:ansInput}]
+        }})
+      }
+    }
+
+    const handelNext = ()=>{
+        if(ansInput==""){
+            alert("please enter answer")
+        }
+        handleScore();
+        setAnsInput("")
+        if(problemCount==settings.totalProblems){
+            setMode("finish")
+            return
+        }
+        generateProblem();
+    }
+
     const handleStart =()=>{
        if(levelData?.[settings.level].operation>settings.operations.length){
         alert(`please select atliest ${levelData?.[settings.level].operation} operations for this level`)
         return;
        }
-       setTimmer(settings.timmer)
        setMode("solve")
        generateProblem();
     }
@@ -96,6 +172,17 @@ const MathOperations = ()=>{
             }})
         }
     }
+    useEffect(()=>{
+      if(mode=="solve"){
+        setTimmer(settings.timmer)
+        setInterval(()=>{setTimmer((prev)=>prev-1)},1000)
+      }
+    },[mode])
+    useEffect(()=>{
+      if(mode=="solve" && timmer==0){
+        setMode("finish")
+      }
+    },[timmer])
     switch (mode) {
         case "init":
             return(
@@ -135,6 +222,10 @@ const MathOperations = ()=>{
         case "solve":
             return(
                 <div className="w-[100%] h-[100%] flex flex-col gap-8 justify-center items-center">
+                    <div className="flex gap-10">
+                       <p>{timmer}</p>
+                       <p>Proble {problemCount} of {settings.totalProblems}</p>
+                    </div>
 
                     <div className="flex gap-4">
                         {
@@ -148,10 +239,17 @@ const MathOperations = ()=>{
                         }
                     </div>
 
-                    <div>
-                        <input className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" />
+                    <div className="flex flex-col items-center gap-5">
+                        <input value={ansInput} onChange={(e)=>{setAnsInput(e.target.value)}} className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" onKeyDown={(e)=>{if(e.key=="enter")handelNext()}} />
+                        <button onClick={handelNext} className="p-2 rounded-lg text-lg font-semibold text-white cursor-pointer bg-blue-400">Submit</button>
                     </div>
 
+                </div>
+            )
+        case "finish":
+            return(
+                <div>
+                    finish
                 </div>
             )
     }

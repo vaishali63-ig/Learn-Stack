@@ -12,7 +12,7 @@ function App() {
 
   return (
     <div className='w-[100%] h-[100vh]'>
-      <div className='w-[100%] h-[7.5%] border-b border-zinc-200'>
+      <div className='w-[100%] h-[7.5%]'>
           <NavBar/>
       </div>
       <div className='w-[100%] h-[92.5%] flex' >

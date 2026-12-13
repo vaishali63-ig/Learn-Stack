@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { NavLink } from "react-router";
 
 const MathOperations = ()=>{
     const [mode,setMode] = useState("init")
@@ -8,7 +9,8 @@ const MathOperations = ()=>{
     const [ansInput,setAnsInput] = useState("")
     const [result,setResult] = useState({
         problems:[],
-        score:0
+        score:0,
+        timeTaken:0
     })
     const levelData = {
         easy:{
@@ -139,12 +141,17 @@ const MathOperations = ()=>{
 
     const handelNext = ()=>{
         if(ansInput==""){
-            alert("please enter answer")
+            alert("please enter answer");
+            return;
         }
         handleScore();
         setAnsInput("")
         if(problemCount==settings.totalProblems){
             setMode("finish")
+            setResult((prev)=>{return{
+                ...prev,
+                timeTaken:settings.timmer-timmer
+            }})
             return
         }
         generateProblem();
@@ -156,6 +163,12 @@ const MathOperations = ()=>{
         return;
        }
        setMode("solve")
+       setResult({
+        problems:[],
+        score:0,
+        timeTaken:0
+       })
+       setProblemCount(0)
        generateProblem();
     }
     const handleOperationChabge = (operation)=>{
@@ -181,6 +194,10 @@ const MathOperations = ()=>{
     useEffect(()=>{
       if(mode=="solve" && timmer==0){
         setMode("finish")
+         setResult((prev)=>{return{
+                ...prev,
+                timeTaken:settings.timmer-timmer
+        }})
       }
     },[timmer])
     switch (mode) {
@@ -222,9 +239,9 @@ const MathOperations = ()=>{
         case "solve":
             return(
                 <div className="w-[100%] h-[100%] flex flex-col gap-8 justify-center items-center">
-                    <div className="flex gap-10">
-                       <p>{timmer}</p>
-                       <p>Proble {problemCount} of {settings.totalProblems}</p>
+                    <div className="flex gap-10 w-[50%] justify-center text-blue-400 font-semibold mb-5">
+                    <p>Problem {problemCount} of {settings.totalProblems}</p>
+                    <p>Finishing in {timmer} seconds</p>
                     </div>
 
                     <div className="flex gap-4">
@@ -240,7 +257,7 @@ const MathOperations = ()=>{
                     </div>
 
                     <div className="flex flex-col items-center gap-5">
-                        <input value={ansInput} onChange={(e)=>{setAnsInput(e.target.value)}} className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" onKeyDown={(e)=>{if(e.key=="enter")handelNext()}} />
+                        <input value={ansInput} onChange={(e)=>{setAnsInput(e.target.value)}} className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" onKeyDown={(e)=>{if(e.key=="Enter")handelNext()}} />
                         <button onClick={handelNext} className="p-2 rounded-lg text-lg font-semibold text-white cursor-pointer bg-blue-400">Submit</button>
                     </div>
 
@@ -248,8 +265,33 @@ const MathOperations = ()=>{
             )
         case "finish":
             return(
-                <div>
-                    finish
+                <div className="p-10 flex flex-col items-center gap-5 h-[100%]">
+                    <p className="text-3xl text-center text-blue-400 font-semibold">SCORE: {result.score}/{settings.totalProblems}</p>
+                    <p>Finished In: {result.timeTaken} Seconds</p>
+                    <div className="w-[60%] px-5 flex justify-around">
+                        <NavLink to="/" className="text-lg p-2 text-blue-400 border border-blue-400 rounded-lg shadow-lg font-semibold cursor-pointer">Go To Home</NavLink>
+                        <button onClick={handleStart} className="bg-blue-400 text-white text-lg font-semibold p-2 rounded-lg shadow-lg cursor-pointer">Solve Again</button>
+                    </div>
+                    <div className="h-[70%] p-5 w-[60%] flex flex-col gap-2 overflow-y-auto">
+                        {
+                            result.problems.map((p)=>{
+                                return(
+                                    <div className={`flex gap-4 p-2 border-2 text-lg font-semibold rounded-lg items-center ${p.ans==p.input?"border-green-400":"border-red-400"}`}>
+                                        {p.stack.map((el,idx)=>{
+                                            return(
+                                                <p className="w-[1rem]">{idx%2==0?el:symbolMap?.[el]}</p>
+                                            )
+                                        })}
+                                        <p className="w-[1rem]">=</p>
+                                        <p className="w-[1rem]">{p.ans}</p>
+                                        <p></p>
+                                        <p className="">{"Your Ans: "}{p.input}</p>
+                                    </div>
+                                )
+                            })
+                        }
+                    </div>
+
                 </div>
             )
     }

@@ -1,12 +1,10 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
 import { Route, Routes } from 'react-router'
 import Home from './pages/Home'
 import NavBar from './components/NavBar'
 import SideBar from './components/SideBar'
+import Maths from './pages/Maths'
+import MathOperations from './pages/MathOperations'
 
 function App() {
 
@@ -22,6 +20,8 @@ function App() {
         <div className='w-[78%] h-[100%]'>
           <Routes>
             <Route path='/' element={<Home/>}/>
+            <Route path='/maths' element={<Maths/>}/>
+            <Route path='/maths-operations' element={<MathOperations/>}/>
           </Routes>
         </div>
       </div>

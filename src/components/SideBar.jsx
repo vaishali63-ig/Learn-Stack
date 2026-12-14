@@ -8,7 +8,7 @@ const SideBar = ()=>{
             {
                 SideBarOprions.map((o)=>{
                   return(
-                    <NavLink to={o.path} className={`p-[0.8rem] w-[100%] rounded-lg font-semibold text-lg text-blue-400 ${o.path==currPath?"bg-blue-400 text-white":"hover:bg-blue-100"}`}>{o.title}</NavLink>
+                    <NavLink to={o.path} className={`p-[0.8rem] w-[100%] rounded-lg font-semibold text-lg text-blue-400 ${o.path.split("/")?.[1]==currPath.split("/")?.[1]?"bg-blue-400 text-white":"hover:bg-blue-100"}`}>{o.title}</NavLink>
                   )
                 })
             }

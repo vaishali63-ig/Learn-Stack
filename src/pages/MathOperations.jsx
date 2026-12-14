@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router";
 
 const MathOperations = ()=>{
@@ -138,7 +138,7 @@ const MathOperations = ()=>{
         }})
       }
     }
-
+    const inputRef = useRef(null);
     const handelNext = ()=>{
         if(ansInput==""){
             alert("please enter answer");
@@ -155,6 +155,7 @@ const MathOperations = ()=>{
             return
         }
         generateProblem();
+        inputRef.current?.focus()
     }
 
     const handleStart =()=>{
@@ -185,10 +186,14 @@ const MathOperations = ()=>{
             }})
         }
     }
+    let id = useRef();
     useEffect(()=>{
+      if(id.current){
+        clearInterval(id.current)
+      }
       if(mode=="solve"){
         setTimmer(settings.timmer)
-        setInterval(()=>{setTimmer((prev)=>prev-1)},1000)
+        id.current = setInterval(()=>{setTimmer((prev)=>prev-1)},1000)
       }
     },[mode])
     useEffect(()=>{
@@ -204,6 +209,9 @@ const MathOperations = ()=>{
         case "init":
             return(
             <div className="w-[100%] h-[100] p-7">
+                <div className="w-[100%]">
+                    <NavLink to="/maths" className="text-blue-400">Go Mathematics page</NavLink>
+                </div>
                  <p className="text-xl  font-semibold text-blue-400 text-center">Settings</p>
                  <div className="flex justify-between mt-4 gap-5 flex-wrap px-10 ">
                 <div className="w-[45%]">
@@ -238,7 +246,11 @@ const MathOperations = ()=>{
             )
         case "solve":
             return(
-                <div className="w-[100%] h-[100%] flex flex-col gap-8 justify-center items-center">
+                <div className="w-[100%] h-[100%]">
+                <div className="h-[10%]">
+                 <button onClick={()=>setMode("init")} className="text-blue-400 underline p-5 cursor-pointer">Go To Settings</button>
+                </div>
+                <div className="w-[100%] h-[90%] flex flex-col gap-8 justify-center items-center">
                     <div className="flex gap-10 w-[50%] justify-center text-blue-400 font-semibold mb-5">
                     <p>Problem {problemCount} of {settings.totalProblems}</p>
                     <p>Finishing in {timmer} seconds</p>
@@ -257,10 +269,11 @@ const MathOperations = ()=>{
                     </div>
 
                     <div className="flex flex-col items-center gap-5">
-                        <input value={ansInput} onChange={(e)=>{setAnsInput(e.target.value)}} className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" onKeyDown={(e)=>{if(e.key=="Enter")handelNext()}} />
+                        <input ref={inputRef} value={ansInput} onChange={(e)=>{setAnsInput(e.target.value)}} className=" rounded-lg p-2 border-2 border-blue-400 text-2xl text-blue-400 text-center font-semibold" type="number" placeholder="Type Your Answer" onKeyDown={(e)=>{if(e.key=="Enter")handelNext()}} />
                         <button onClick={handelNext} className="p-2 rounded-lg text-lg font-semibold text-white cursor-pointer bg-blue-400">Submit</button>
                     </div>
 
+                </div>
                 </div>
             )
         case "finish":

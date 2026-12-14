@@ -16,7 +16,7 @@ export const SideBarOprions = [
 export const MathsCards = [
     {
         id: 1,
-        path:"/maths-operations",
+        path:"/maths/maths-operations",
         title: "Maths Operations",
         image: mathsOperations,
         description:"Master Maths operations"

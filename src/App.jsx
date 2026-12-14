@@ -21,7 +21,7 @@ function App() {
           <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/maths' element={<Maths/>}/>
-            <Route path='/maths-operations' element={<MathOperations/>}/>
+            <Route path='/maths/maths-operations' element={<MathOperations/>}/>
           </Routes>
         </div>
       </div>

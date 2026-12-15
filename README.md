@@ -1,16 +1,38 @@
-# React + Vite
+# Learn Stack
+Learn stack is a ed. tech. platform designed to practice, improve and learn. Currently it only has math operations practice module under mathematics section new modules and sections will be added in the future updates
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Features
+- Mathematics operations practice
+- Result Analysis
+- Unique and random Problem every time
+- Score Calculation
+- Practice with timer
+- Custom settings like - level, timer and operations
 
-Currently, two official plugins are available:
+## Tech Stack
+- react.js
+- tailwindcss
+- react-router
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## How to run
+clone the repository
+```
+git clone https://github.com/vaishali63-ig/Learn-Stack.git
+```
 
-## React Compiler
+open to project folder
+```
+cd Learn-Stack
+```
+Download dependencies
+```
+npm install
+```
+Run the project
+```
+npm run dev
+```
+After this you will get a localhost url in the terminal. open this localhost in the browser and enjoy the learning.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+I started this project to make a full functional learning web application with multiple features like practice, learn and more. I will add more features in the future updates.

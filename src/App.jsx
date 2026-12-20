@@ -6,15 +6,26 @@ import SideBar from './components/SideBar'
 import Maths from './pages/Maths'
 import MathOperations from './pages/MathOperations'
 import Register from './pages/register'
+import { useEffect, useState } from 'react'
 
 function App() {
 
   const currPath = useLocation().pathname
+  const [user,setUser] = useState(null)
+
+  useEffect(()=>{
+     try{
+      const localUser = JSON.parse(localStorage.getItem("user"));
+      setUser(localUser)
+     }catch(err){
+      console.log(err)
+     }
+  })
 
   return (
     <div className='w-[100%] h-[100vh]'>
       <div className='w-[100%] h-[7.5%]'>
-          <NavBar/>
+          <NavBar user={user} />
       </div>
       <div className='w-[100%] h-[92.5%] flex' >
         <div className={`h-[100%] border-r border-zinc-200 ${currPath=="/register"?"hidden w-[0%]":"w-[22%]"}`}>

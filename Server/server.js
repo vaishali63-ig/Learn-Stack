@@ -1,6 +1,7 @@
 const express = require("express");
 const cors = require("cors");
-const db = require("./config/db")
+const db = require("./config/db");
+const initDb = require("./database/initDb");
 require("dotenv").config();
 const app = express();
 app.use(cors());
@@ -23,6 +24,14 @@ app.get("/",async (req,res)=>{
   }
 })
 
+const startServer = async ()=>{
+
+await initDb();
+
 app.listen(process.env.PORT||5000,()=>{
     console.log("server is running on port 5000")
 })
+
+}
+
+startServer();

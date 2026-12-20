@@ -10,6 +10,11 @@ export const SideBarOprions = [
         id:2,
         path:"/maths",
         title:"Mathematics"
+    },
+    {
+        id:3,
+        path:"/profile",
+        title:"Profile"
     }
 ]
 

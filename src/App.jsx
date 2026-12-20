@@ -1,12 +1,15 @@
 import './App.css'
-import { Route, Routes } from 'react-router'
+import { Route, Routes, useLocation } from 'react-router'
 import Home from './pages/Home'
 import NavBar from './components/NavBar'
 import SideBar from './components/SideBar'
 import Maths from './pages/Maths'
 import MathOperations from './pages/MathOperations'
+import Register from './pages/register'
 
 function App() {
+
+  const currPath = useLocation().pathname
 
   return (
     <div className='w-[100%] h-[100vh]'>
@@ -14,13 +17,14 @@ function App() {
           <NavBar/>
       </div>
       <div className='w-[100%] h-[92.5%] flex' >
-        <div className='w-[22%] h-[100%] border-r border-zinc-200'>
+        <div className={`h-[100%] border-r border-zinc-200 ${currPath=="/register"?"hidden w-[0%]":"w-[22%]"}`}>
           <SideBar/>
         </div>
-        <div className='w-[78%] h-[100%]'>
+        <div className={` ${currPath=="/register"?"w-[100%]":"w-[78%]"} h-[100%] `}>
           <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/maths' element={<Maths/>}/>
+            <Route path='/register' element={<Register/>} />
             <Route path='/maths/maths-operations' element={<MathOperations/>}/>
           </Routes>
         </div>

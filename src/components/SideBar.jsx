@@ -6,9 +6,9 @@ const SideBar = ()=>{
     return(
         <div className="w-[100%] h-[100%] p-4 flex flex-col items-center gap-4">
             {
-                SideBarOprions.map((o)=>{
+                SideBarOprions.map((o,idx)=>{
                   return(
-                    <NavLink to={o.path} className={`p-[0.8rem] w-[100%] rounded-lg font-semibold text-lg text-blue-400 ${o.path.split("/")?.[1]==currPath.split("/")?.[1]?"bg-blue-400 text-white":"hover:bg-blue-100"}`}>{o.title}</NavLink>
+                    <NavLink key={idx} to={o.path} className={`p-[0.8rem] w-[100%] rounded-lg font-semibold text-lg text-blue-400 ${o.path.split("/")?.[1]==currPath.split("/")?.[1]?"bg-blue-400 text-white":"hover:bg-blue-100"}`}>{o.title}</NavLink>
                   )
                 })
             }

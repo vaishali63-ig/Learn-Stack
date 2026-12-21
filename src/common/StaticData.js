@@ -27,3 +27,7 @@ export const MathsCards = [
         description:"Master Maths operations"
     }
 ]
+
+export const GuestPages = [
+    "/","/login","/register"
+]

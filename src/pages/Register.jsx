@@ -43,8 +43,8 @@ const Register = ()=>{
         }catch(err){
             console.log(err)
             setResponse({
-                status:`${err?.message||err}`,
-                message:"failed"
+                message:`${err?.message||err}`,
+                status:"failed"
             })
         }
     }

@@ -1,10 +1,17 @@
-import { NavLink } from "react-router"
+import { NavLink, useLocation, useNavigate } from "react-router"
 import logo from "../assets/images/logo.jpg"
 import profile from "../assets/images/profile.avif"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import ProfileCard from "./profileCard"
-const NavBar = ({user})=>{
+import { GuestPages } from "../common/StaticData"
+const NavBar = ()=>{
     const [showProfileCard,setShowProfileCard] = useState(false)
+    const pathname = useLocation().pathname;
+    const [user,setUser] = useState(null)
+    useEffect(()=>{
+      const currUser = JSON.parse(localStorage.getItem("user"))
+      setUser(currUser)
+    },[pathname])
     return(
         <div className="w-[100%] h-[100%] px-2 flex justify-between items-center shadow relative">
             {showProfileCard&&(<ProfileCard user={user} setShowProfileCard={setShowProfileCard}/>)}

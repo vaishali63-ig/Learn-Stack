@@ -1,5 +1,5 @@
 # Learn Stack
-Learn stack is a ed. tech. platform designed to practice, improve and learn. Currently it only has math operations practice module under mathematics section new modules and sections will be added in the future updates
+Learn stack is a ed. tech. platform designed to practice, improve and learn. Currently it only has math operations practice module under mathematics section and a localstorage based login and logout flow. new modules, sections and backend driven architecture will be added in the future updates
 
 ## Features
 - Mathematics operations practice
@@ -8,11 +8,14 @@ Learn stack is a ed. tech. platform designed to practice, improve and learn. Cur
 - Score Calculation
 - Practice with timer
 - Custom settings like - level, timer and operations
+- login and signup flows
 
 ## Tech Stack
 - react.js
 - tailwindcss
 - react-router
+- express (currently unused but setup is done)
+- mysql (currently unused but setup is done)
 
 ## How to run
 clone the repository

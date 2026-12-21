@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 
 const MathOperations = ()=>{
     const [mode,setMode] = useState("init")
@@ -204,7 +204,14 @@ const MathOperations = ()=>{
                 timeTaken:settings.timmer-timmer
         }})
       }
-    },[timmer])
+    },[timmer]);
+    const navigate = useNavigate();
+    useEffect(()=>{
+      const isUser = !!localStorage.getItem("user")
+      if(!isUser){
+         navigate("/login")
+      }
+    },[])
     switch (mode) {
         case "init":
             return(

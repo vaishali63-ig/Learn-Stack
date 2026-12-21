@@ -8,6 +8,7 @@ import MathOperations from './pages/MathOperations'
 import Register from './pages/register'
 import { useEffect, useState } from 'react'
 import Login from './pages/Login'
+import Profile from './pages/Profile'
 
 function App() {
 
@@ -21,7 +22,7 @@ function App() {
      }catch(err){
       console.log(err)
      }
-  })
+  },[])
 
   return (
     <div className='w-[100%] h-[100vh]'>
@@ -39,6 +40,7 @@ function App() {
             <Route path='/register' element={<Register/>} />
             <Route path='/maths/maths-operations' element={<MathOperations/>}/>
             <Route path='/login' element={<Login/>}/>
+            <Route path='/profile' element={<Profile/>}/>
           </Routes>
         </div>
       </div>

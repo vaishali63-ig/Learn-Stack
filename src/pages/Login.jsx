@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from "react-router"
-import image from "../assets/images/image.jfif"
+import image from "../assets/images/Image.jfif"
 import { useState } from "react"
 const Login = ()=>{
     const [details,setDetails] = useState({

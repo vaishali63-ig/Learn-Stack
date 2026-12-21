@@ -1,4 +1,4 @@
-import { NavLink } from "react-router"
+import { NavLink, useNavigate } from "react-router"
 import image from "../assets/images/image.jfif"
 import { useState } from "react"
 const Login = ()=>{
@@ -11,6 +11,7 @@ const Login = ()=>{
         status:"",
         output:""
     })
+    const navigate = useNavigate()
     const handleSubmit = ()=>{
         try{
 
@@ -22,6 +23,12 @@ const Login = ()=>{
                 message:"loading...",
                 status:"loading"
             })
+
+            localStorage.setItem("user",JSON.stringify({
+                userName:details.userName
+            }))
+
+            navigate("/");
 
         }catch(err){
             setResponse({
@@ -43,14 +50,16 @@ const Login = ()=>{
                     <input onChange={(e)=>{setDetails((prev)=>{return{...prev,userName:e.target.value}})}} value={details.userName} type="text" placeholder="Enter Username" className="w-[80%] p-2 text-lg border rounded-lg" />
                     <input onChange={(e)=>{setDetails((prev)=>{return{...prev,password:e.target.value}})}} value={details.password} type="password" placeholder="Enter password" className="w-[80%] p-2 text-lg border rounded-lg" />
                     <button onClick={handleSubmit} className="p-2 text-white bg-blue-500 rounded-lg text-lg font-semibold cursor-pointer" >SIGN IN</button>
-                
+                    {response.status=="failed"&&(
+                        <p className="text-red-500 text-center">{response.message}</p>
+                    )}
                 </div>
 
                 <p className="text-sm text-center">not have a account <NavLink to="/register" className="text-blue-500 underline">Signup</NavLink></p>
                 
              </div>
         </div>
-    )
+    ) 
 }
 
 export default Login

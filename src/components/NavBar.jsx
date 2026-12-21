@@ -1,18 +1,22 @@
 import { NavLink } from "react-router"
 import logo from "../assets/images/logo.jpg"
 import profile from "../assets/images/profile.avif"
+import { useState } from "react"
+import ProfileCard from "./profileCard"
 const NavBar = ({user})=>{
+    const [showProfileCard,setShowProfileCard] = useState(false)
     return(
-        <div className="w-[100%] h-[100%] px-2 flex justify-between items-center shadow">
+        <div className="w-[100%] h-[100%] px-2 flex justify-between items-center shadow relative">
+            {showProfileCard&&(<ProfileCard user={user} setShowProfileCard={setShowProfileCard}/>)}
             <NavLink to="/" className=" flex gap-2 justify-center items-center h-[100%]">
                 <img src={logo} className="h-[100%]" alt="" />
                 <p className="font-semibold text-blue-400 text-lg">Learn Stack</p>
             </NavLink>
             <div className="h-[90%]">
                 {user?(
-                   <div>
-                    <img className=" h-[100%] cursor-pointer" src={profile} alt="" />
-                    <p>{user?.name||""}</p>
+                   <div className="h-[100%] flex gap-1 items-center">
+                    <p className="text-blue-500 font-semibold">{user?.userName||""}</p>
+                    <img onClick={()=>{setShowProfileCard((prev)=>!prev)}} className=" h-[100%] cursor-pointer" src={profile} alt="" />
                    </div>
                 ):(
                     <div className="flex gap-2 h-[100%] items-center font-semibold">

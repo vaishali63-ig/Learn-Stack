@@ -24,6 +24,10 @@ const Register = ()=>{
         })
         try{
 
+            if(details.email==""||details.userName==""||details.password==""||details.confirmPassword==""){
+                throw("all fields are mendetory")
+            }
+
             if(details.password!=""&&details.confirmPassword!=""&&details.password!=details.confirmPassword){
                 throw("passwords does not metch")
             }
@@ -60,6 +64,9 @@ const Register = ()=>{
                     <input onChange={(e)=>{setDetails((prev)=>{return{...prev,password:e.target.value}})}} value={details.password} type="password" placeholder="Enter password" className="w-[80%] p-2 text-lg border rounded-lg" />
                     <input onChange={(e)=>{setDetails((prev)=>{return{...prev,confirmPassword:e.target.value}})}} value={details.confirmPassword} type="password" placeholder="Confirm Password" className="w-[80%] p-2 text-lg border rounded-lg" />
                     <button onClick={HandleSubmit} className="p-2 text-white bg-blue-500 rounded-lg text-lg font-semibold cursor-pointer" >REGISTER</button>
+                    {response.status=="failed"&&(
+                        <p className="text-center text-red-500">{response.message}</p>
+                    )}
                 </div>
 
                 <p className="text-sm text-center">already have a account <NavLink to="/login" className="text-blue-500 underline">log in</NavLink></p>

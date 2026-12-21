@@ -7,6 +7,7 @@ import Maths from './pages/Maths'
 import MathOperations from './pages/MathOperations'
 import Register from './pages/register'
 import { useEffect, useState } from 'react'
+import Login from './pages/Login'
 
 function App() {
 
@@ -28,15 +29,16 @@ function App() {
           <NavBar user={user} />
       </div>
       <div className='w-[100%] h-[92.5%] flex' >
-        <div className={`h-[100%] border-r border-zinc-200 ${currPath=="/register"?"hidden w-[0%]":"w-[22%]"}`}>
+        <div className={`h-[100%] border-r border-zinc-200 ${currPath=="/register"||currPath=="/login"?"hidden w-[0%]":"w-[22%]"}`}>
           <SideBar/>
         </div>
-        <div className={` ${currPath=="/register"?"w-[100%]":"w-[78%]"} h-[100%] `}>
+        <div className={` ${currPath=="/register"||currPath=="/login"?"w-[100%]":"w-[78%]"} h-[100%] `}>
           <Routes>
             <Route path='/' element={<Home/>}/>
             <Route path='/maths' element={<Maths/>}/>
             <Route path='/register' element={<Register/>} />
             <Route path='/maths/maths-operations' element={<MathOperations/>}/>
+            <Route path='/login' element={<Login/>}/>
           </Routes>
         </div>
       </div>

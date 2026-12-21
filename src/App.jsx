@@ -5,10 +5,11 @@ import NavBar from './components/NavBar'
 import SideBar from './components/SideBar'
 import Maths from './pages/Maths'
 import MathOperations from './pages/MathOperations'
-import Register from './pages/register'
 import { useEffect, useState } from 'react'
 import Login from './pages/Login'
 import Profile from './pages/Profile'
+import Register from './pages/SignUp'
+
 
 function App() {
 

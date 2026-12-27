@@ -12,6 +12,7 @@ const pool = mysql.createPool({
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit:0,
+    connectTimeout: 20000,
     ssl:{
         ca:fs.readFileSync(
             path.join(__dirname,"../cert/isrgrootx1.pem")

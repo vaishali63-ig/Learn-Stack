@@ -20,6 +20,14 @@ const cookieOptions = {
     path: "/api/auth"
 }
 
+const setRefreshCookie = (res,token)=>{
+    const days = Number(process.env.REFRESH_TOKEN_EXPIRY_DAYS.trim("d")||7)
+    res.cookie("refreshToken",token,{
+        ...cookieOptions,
+        maxAge: days * 24 * 60 * 60 * 1000
+    })
+}
+
 exports.signup = async (req,res,next)=>{
     try{
         const { name, email, password } = req.body;
@@ -54,9 +62,41 @@ exports.signup = async (req,res,next)=>{
             return res.status(409).json({ 
                 message:"Email alßready registered" 
             });  
-        }              
+        }     
+        
+        const passwordHash = await hashPassword(password);
+
+        const [result] = await pool.query(
+            `INSERT INTO users (name, email, password_hash, role)
+            VALUES (?,?,?,'student')`,
+            [name.trim(), trimmedEmail, passwordHash]
+        );
+
+        const user = {
+            id: result.insertId,
+            name: name.trim(),
+            email: trimmedEmail,
+            role: "student"
+        }
+
+        const session = await createSeason(user);
+
+        setRefreshCookie(res,session.refreshToken)
+
+        return res.status(201).json({
+            message:"account created successfully",
+            accessToken: session.accessToken,
+            user
+        });
   
-    }catch(err){       
+    }catch(err){
+        if(err.code === "ER_DUP_ENTRY"){
+            return res.status(409).json({
+                message: "Email already registered"
+            })
+        }   
+        
+        next(err);
  
     }                           
-}  
+} 

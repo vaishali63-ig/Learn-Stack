@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.router();
- 
-router.post("/signup"){
 
-}          
+const authController = require("../controllers/auth.controller")
+ 
+router.post("/signup", authController.signup);

@@ -100,3 +100,55 @@ exports.signup = async (req,res,next)=>{
  
     }                           
 } 
+
+exports.login = async (req,res,next) =>{
+    try{
+
+        const {email,password} = req.body;
+
+        if(!email||!password){
+            return res.status(400).json({
+                message: "email and password are required"
+            })
+        }
+
+        const users = await pool.query(
+            `SELECT * FROM users
+            WHERE email = ?`,
+            [email.trim().toLowerCase()]
+        )
+
+        const user = users[0];
+
+        const isPasswordEqual = !user || await comparePassword(password,user.passwordHash)
+
+        if(!user || !isPasswordEqual){
+            return res.status(401).json({
+                message: "invalid email or password"
+            })
+        }
+
+        if (!user.is_active){
+            return res.status(403).json({
+                message: "your account is disabled"
+            })
+        }
+
+        const session = await createSeason(user);
+
+        setRefreshCookie(res, session.refreshToken);
+
+        delete user.password_hash;
+        delete user.is_active;
+
+        return res.json({
+            message: "Login successfull",
+            accessToken: session.accessToken,
+            user
+        });
+
+
+    }catch(err){
+        next(err)
+    }
+} 

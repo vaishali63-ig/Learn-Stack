@@ -151,4 +151,32 @@ exports.login = async (req,res,next) =>{
     }catch(err){
         next(err)
     }
-} 
+}
+
+exports.logout = async(req, res, next) => {
+
+    try{
+
+        const token = req.cookies.refreshToken;
+
+        if(token){
+            await pool.query(
+                `UPDATE refresh_tokens
+                set revoked_at = NOW()
+                WHERE token_hash = ?
+                AND revoked_at IS NULL`,
+                [hashToken(token)]
+            );
+        }
+
+        res.clearCookie("refreshToken",cookieOptions);
+
+        return res.json({
+            message: "Logout successfully"
+        })
+
+    }catch(err){
+        next(err)
+    }
+
+}

@@ -32,10 +32,25 @@ const authenticate = async (req, res, next)=>{
         });
        }
 
+       if(!user.is_active){
+        return res.status(403).json({
+            message: "user is disabled"
+        })
+       }
+
        req.user = user;
        next();
 
     }catch(err){
+        if(
+            err.name === "JsonWebTokenError" ||
+            err.name === "TokenExpiredError"
+        ){
+            return res.status(401).json({
+                message: "Invalid or expired access token"
+            })
+        }
+
         next(err)
     }
 }
